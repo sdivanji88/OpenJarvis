@@ -2,11 +2,23 @@
 
 > Read this at the start of every session. Update it before ending every session.
 
-**Last updated:** 2026-11-02T14:50:00Z
+**Last updated:** 2026-11-29T13:50:49Z
 
 ---
 
-## Latest session (2026-11-02): F-030 verified
+## Latest session (2026-11-29): F-025 verified
+
+- **F-025 is `verified`.** AC-001..AC-008 remain `pass` and all hard gates pass on this tree.
+- **Remediations completed since 2026-11-22 block:**
+  - Added known test-fixture fingerprint to `.gitleaksignore` for `tests/tools/test_fx_macro.py:17`.
+  - Consolidated WHATSAPP ownership under the agent path; `digest_collect` no longer assembles WHATSAPP content or depends on agent internals.
+  - Connector now forwards decoded `button_texts` metadata for classifier/redaction input.
+  - Refactored WhatsApp digest integration behind a narrower module interface (`merge_whatsapp_into_digest` + context object) to satisfy architecture boundaries.
+- **Hard gates on latest tree (all exit 0):** `scripts/test.sh` (10383 passed, 106 skipped), `scripts/integration.sh` (50 passed, 7 skipped), `scripts/smoke.sh`, `scripts/security.sh`, `scripts/architecture-review.sh`, `scripts/validate-harness.sh`.
+- **Soft gates:** `scripts/lint.sh` ran (only unrelated formatting in `tests/speech/test_tts_backends.py`), `scripts/code-review.sh` ran and was reviewed.
+- **Next:** F-026 (web UI review screen) remains `todo`. Texting the digest still needs design-consensus.
+
+## Earlier session (2026-11-02): F-030 verified
 
 - **F-030 is `verified`.** All 8 criteria pass with evidence, and all hard gates exit 0 on the final tree; see `feature_list.json`. It is on branch `openshell-sandbox` in [PR #1](https://github.com/sdivanji88/OpenJarvis/pull/1).
 - Added this session:
@@ -78,7 +90,7 @@
 
 ### Next step — start here
 
-F-030 is verified (see the latest session above). Start F-031: the gateway key and the pass-through model endpoint (D-043).
+F-025 is blocked (see the latest session above). Clear the two hard-gate failures, then rerun `scripts/security.sh` and `scripts/architecture-review.sh`. F-031 remains the gateway key and the pass-through model endpoint (D-043).
 
 ---
 
@@ -121,13 +133,7 @@ F-030 is verified (see the latest session above). Start F-031: the gateway key a
 
 ## What remains
 
-0. **F-025:** both spikes are done and `verified`. Findings are in `docs/spikes/whatsapp/FINDINGS.md`.
-   - F-027: template text decodes; the body is at protobuf path `24.1.6`.
-   - F-028: the launchd service reads WhatsApp data without Full Disk Access.
-   Two design amendments were agreed:
-   - D-027: drop `MARKETING`-category templates before the local model runs.
-   - D-028: pre-approve profile-only senders of `UTILITY` templates, while keeping them reviewable.
-   F-025 is ready: dispatch `Agent(subagent_type="orchestrator", prompt="F-025")`. The digest config needs `whatsapp_desktop` as a source, and the scheduler allowlists may need updating (D-011).
+0. **F-025 is implemented and `blocked`.** AC-001..AC-008 have passing unit evidence. It is not `verified` until `scripts/security.sh` and `scripts/architecture-review.sh` pass. Remediation is in the latest session above. F-026 stays `todo`.
 1. **Next feature the user wants:** text the digest to their phone. It needs design-consensus, and the messaging tool must be added to `scheduler.allowed_tools`.
 2. F-023 (the web UI keeps a pasted Notion token in memory only) is `todo`. The code review notes the server still uses `hasattr(_token)` rather than `accepts_pasted_token`, so the CLI and the web UI disagree.
 3. Code-review follow-ups (not done):
@@ -159,4 +165,4 @@ None this session.
 
 ## Next session — start here
 
-For F-025, dispatch the orchestrator (see "What remains" item 0). Also check that the 07:00 digest played on 2026-10-12, using `jarvis scheduler logs a1c7a7d1d2b44f76` and `~/.openjarvis/logs/scheduler.err.log`. Restart the service (`launchctl kickstart -k gui/$(id -u)/com.openjarvis.scheduler`) if it was started before this session's last edits. Then run design-consensus for "text me the digest".
+F-025 is blocked on security.sh (gitleaks fixture on main) and architecture-review.sh (tools→agents WhatsApp import, dual section path, missing button_texts). Fix those, rerun the two gates, and only then mark F-025 verified. F-026 and "text me the digest" are still later.
