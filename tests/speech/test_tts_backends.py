@@ -108,6 +108,8 @@ def test_cartesia_request_sends_current_model_and_api_version(speed):
     assert "speed" not in captured["json"]
     if speed != 1.0:
         assert captured["json"]["generation_config"] == {"speed": speed}
+
+
 # ---------------------------------------------------------------------------
 # Kokoro backend tests
 # ---------------------------------------------------------------------------
