@@ -374,3 +374,7 @@ GitHub declined dynamic client registration. The existing header returned HTTP 4
 ## 2026-12-20 — Local agent files
 
 Updated .gitignore and unstaged nine additions. Git reports both directories as ignored.
+
+## 2026-12-20 — Upstream sync
+
+Merged 23 upstream commits into local main at 15f8c955 without conflicts. Verified upstream ancestry. Merged PR #5 from origin/main, resolved the uv.lock conflict, and verified the lockfile offline. Pushed 24ec992f to origin/main and confirmed the remote commit.

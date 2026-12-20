@@ -187,3 +187,5 @@ F-025 is blocked on security.sh (gitleaks fixture on main) and architecture-revi
 GitHub MCP check (2026-12-20) — OAuth registration failed and the configured header returned HTTP 401. Credentials unchanged.
 
 2026-12-20 — Unstaged local agent files and verified both ignore rules.
+
+2026-12-20 — Local main and origin/main include upstream/main through 4fec6b53 and PR #5. Git ignores both .agents/ and .codex/.
